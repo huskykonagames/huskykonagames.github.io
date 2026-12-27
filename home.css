@@ -1,0 +1,25 @@
+/* The studio's home: a window into each game, in that game's own look. */
+@font-face { font-family:"Lilita One"; src:url("digit-dance/LilitaOne-Regular.ttf") format("truetype"); font-display:swap; }
+:root { --bg:#0b0d12; --fg:#f3f6fa; --muted:#a9b3bd; --teal:#38ffd9; --pink:#ff3fa0; --ink:#17123a; --cream:#fff6e3; --gold:#ffc21f; }
+* { box-sizing:border-box; min-width:0; }
+body { margin:0; min-height:100svh; display:flex; flex-direction:column; background:var(--bg); color:var(--fg); font:17px/1.5 -apple-system, system-ui, "Segoe UI", Roboto, sans-serif; }
+header { display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:4px 24px; padding:20px clamp(18px, 3vw, 40px); }
+h1 { margin:0; font-size:clamp(23px, 3vw, 30px); font-weight:800; letter-spacing:-.01em; } header p { margin:0; color:var(--muted); }
+main { flex:1; display:grid; grid-template-columns:1fr 1fr; }
+article { position:relative; display:flex; flex-direction:column; overflow:hidden; isolation:isolate; }
+.art { position:relative; flex:1; min-height:clamp(340px, 56svh, 720px); overflow:hidden; }
+.art > * { transition:transform .5s cubic-bezier(.2, .8, .2, 1); }
+.tube svg { position:absolute; inset:0; width:100%; height:100%; } .tube .art img { position:absolute; inset:0; margin:auto; width:min(62%, 400px); height:auto; }
+.digit .art img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 45%; }
+.say { display:grid; grid-template-columns:1fr auto; gap:2px 20px; align-items:center; padding:22px clamp(18px, 3vw, 40px) 26px; }
+.say h2 { margin:0; font-size:clamp(28px, 3.4vw, 42px); line-height:1.1; font-weight:800; } .say p { margin:0; grid-column:1; text-wrap:balance; } .say a { color:inherit; text-decoration:none; } .say a::after { content:""; position:absolute; inset:0; z-index:2; }
+.go { grid-column:2; grid-row:1 / span 2; padding:12px 20px; white-space:nowrap; font-weight:700; }
+.tube .say { background:#12161f; } .tube p { color:#c9d3da; } .tube .go { border:2px solid var(--teal); border-radius:6px; color:var(--teal); }
+.digit .say { background:var(--cream); color:var(--ink); font-weight:500; } .digit h2, .digit .go { font-family:"Lilita One", "Arial Black", sans-serif; font-weight:400; } .digit .go { background:var(--gold); border:4px solid var(--ink); border-radius:14px; box-shadow:0 5px 0 var(--ink); }
+article:focus-within { outline:4px solid var(--pink); outline-offset:-4px; z-index:1; } .say a:focus { outline:none; }
+@media (hover:hover) { article:hover .art svg { transform:scale(1.12); } article:hover .art img { transform:scale(1.035); } .tube:hover .go { background:var(--teal); color:#06221d; } .digit:hover .go { background:#ffd457; } }
+footer { display:flex; flex-wrap:wrap; justify-content:space-between; gap:18px 40px; padding:24px clamp(18px, 3vw, 40px) 30px; color:var(--muted); font-size:15px; }
+footer p { margin:0; } footer a { display:inline-block; padding:5px 0; color:var(--fg); text-underline-offset:3px; } footer nav { display:grid; grid-template-columns:auto auto; gap:0 18px; } footer b { grid-column:1/-1; }
+@media (max-width:760px) { main { grid-template-columns:1fr; align-content:start; } .art { min-height:0; aspect-ratio:1/.86; flex:none; } .say { padding-block:18px 24px; } }
+@media (max-width:420px) { .say { grid-template-columns:1fr; } .go { grid-column:1; grid-row:auto; justify-self:start; margin-top:12px; } }
+@media (prefers-reduced-motion:reduce) { .art > * { transition:none; } article:hover .art > * { transform:none !important; } }

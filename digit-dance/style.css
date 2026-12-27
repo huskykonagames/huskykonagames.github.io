@@ -30,6 +30,14 @@ section:nth-of-type(4n), .t4 { --tile:var(--orange); --arrow:url("art/arrow-4.sv
 h2::before, .pad i { content:""; flex:none; width:52px; height:52px; border:4px solid var(--ink); border-radius:14px; box-shadow:0 6px 0 var(--ink); background:var(--tile); }
 h2::before { background:var(--arrow) center/36px no-repeat, var(--tile); }
 
+/* the game's own page */
+.lead { font-size:20px; line-height:1.5; }
+.badge { display:inline-block; margin:8px 0 0; padding:9px 18px 8px; font:400 21px/1.2 "Lilita One", "Arial Black", sans-serif; background:#ffc21f; border:4px solid var(--ink); border-radius:14px; box-shadow:0 5px 0 var(--ink); }
+.wide, .shots img { display:block; width:100%; height:auto; border:4px solid var(--ink); border-radius:16px; }
+.shoes { display:grid; grid-template-columns:repeat(4, 1fr); gap:14px; } .shoes li { margin:0; padding:0 0 10px; text-align:center; font-weight:700; font-size:15px; line-height:1.2; border:4px solid var(--ink); border-radius:16px; background:#7fdcc0; overflow:hidden; } .shoes li::before { display:none; } .shoes img { display:block; width:112%; margin:-6% -6% -14%; height:auto; }
+.shoes li:nth-child(4n+2) { background:#ffcf3f; } .shoes li:nth-child(4n+3) { background:#ff9cc6; } .shoes li:nth-child(4n) { background:#6fd0f5; } .shoes li:nth-child(n+5):nth-child(odd) { background:#ffb273; } .shoes li:nth-child(n+5):nth-child(even) { background:#b8a4ee; }
+.shots { display:grid; grid-template-columns:1fr 1fr; gap:18px 14px; } .shots figure { margin:0; } .shots .big { grid-column:1/-1; } figcaption { margin-top:6px; font-weight:700; }
+
 /* the foot of the ramp, and the pad */
 .land { position:relative; width:min(780px, 100% - 28px); margin:auto; }
 .foot { position:relative; z-index:1; display:grid; grid-template-columns:repeat(4, 1fr); gap:10px; padding:12px clamp(30px, 8vw, 76px); background:var(--ink); }
@@ -42,6 +50,7 @@ h2::before { background:var(--arrow) center/36px no-repeat, var(--tile); }
 .stage img { position:absolute; left:50%; bottom:214px; width:min(360px, 60%); margin-left:calc(min(360px, 60%) / -2); height:auto; }
 .stage .up { opacity:0; }
 @media (max-width:560px) {
+  .shoes { grid-template-columns:1fr 1fr; } .shots { grid-template-columns:1fr; } .lead { font-size:18px; }
   main, .land { width:calc(100% - 16px); } main { padding-inline:30px; } main::before, main::after { width:11px; border-width:3px 3px 0; } main::before { left:6px; } main::after { right:6px; }
   h2 { gap:13px; } h2::before { width:46px; height:46px; } .foot { padding-inline:30px; gap:7px; } .foot::before, .foot::after { width:32px; height:32px; bottom:-12px; }
   .stage { height:min(84vw, 460px); } .pad { bottom:1vw; } .stage img { bottom:28vw; }
