@@ -1,0 +1,55 @@
+/* Digit Dance pages: you ride down the game's ramp and land on its pad. The font lies here too, so nobody else is asked for it. */
+@font-face { font-family:"Lilita One"; src:url("LilitaOne-Regular.ttf") format("truetype"); font-display:swap; }
+:root { color-scheme:light; --ink:#17123a; --cream:#fff6e3; --rail:#ffd84a; --pink:#f2388f; --blue:#1f9fe6; --green:#37ad3c; --orange:#f5891f; --ground:#b9b3d6; --line:#a59ec7; --link:#b3165f; }
+* { box-sizing:border-box; min-width:0; }
+html { -webkit-text-size-adjust:100%; }
+body { margin:0; color:var(--ink); font:500 17px/1.6 ui-rounded, "SF Pro Rounded", "Segoe UI", Roboto, system-ui, sans-serif;
+  background:linear-gradient(var(--line) 0 0) 50% 0/6px 100% no-repeat, repeating-linear-gradient(var(--line) 0 6px, transparent 6px 420px), var(--ground); overflow-x:hidden; }
+.top { display:block; border-bottom:6px solid var(--ink); background:#ffd34f; }
+.top img { display:block; width:100%; height:auto; }
+
+/* the ramp: a cream deck between two yellow rails */
+main { position:relative; width:min(780px, 100% - 28px); margin:-26px auto 0; padding:44px clamp(30px, 8vw, 76px) 34px; background:var(--cream); border:solid var(--ink); border-width:6px 6px 0; border-radius:26px 26px 0 0; }
+main::before, main::after { content:""; position:absolute; top:22px; bottom:0; width:14px; background:var(--rail); border:solid var(--ink); border-width:4px 4px 0; border-radius:9px 9px 0 0; }
+main::before { left:9px; } main::after { right:9px; }
+h1, h2, h3 { font-family:"Lilita One", "Arial Black", sans-serif; font-weight:400; line-height:1.12; text-wrap:balance; }
+h1 { font-size:clamp(34px, 7vw, 54px); margin:0 0 18px; }
+h2 { display:flex; align-items:center; gap:16px; font-size:clamp(25px, 5vw, 33px); margin:52px 0 14px; }
+h3 { font-size:21px; margin:28px 0 6px; }
+p { margin:0 0 14px; } ul { margin:0 0 14px; padding:0; list-style:none; }
+li { position:relative; margin:9px 0; padding-left:27px; }
+li::before { content:""; position:absolute; left:0; top:.33em; width:14px; height:14px; background:var(--tile, var(--blue)); border:3px solid var(--ink); border-radius:5px; }
+a { color:var(--link); font-weight:700; text-decoration-thickness:2px; text-underline-offset:3px; overflow-wrap:anywhere; }
+a:hover { color:var(--ink); text-decoration-color:var(--pink); } :focus-visible { outline:4px solid var(--pink); outline-offset:3px; border-radius:4px; }
+
+/* the notes: each heading's tile is one of the pad's four panels */
+section, .t1 { --tile:var(--blue); --arrow:url("art/arrow-1.svg"); }
+section:nth-of-type(4n+2), .t2 { --tile:var(--green); --arrow:url("art/arrow-2.svg"); }
+section:nth-of-type(4n+3), .t3 { --tile:var(--pink); --arrow:url("art/arrow-3.svg"); }
+section:nth-of-type(4n), .t4 { --tile:var(--orange); --arrow:url("art/arrow-4.svg"); }
+h2::before, .pad i { content:""; flex:none; width:52px; height:52px; border:4px solid var(--ink); border-radius:14px; box-shadow:0 6px 0 var(--ink); background:var(--tile); }
+h2::before { background:var(--arrow) center/36px no-repeat, var(--tile); }
+
+/* the foot of the ramp, and the pad */
+.land { position:relative; width:min(780px, 100% - 28px); margin:auto; }
+.foot { position:relative; z-index:1; display:grid; grid-template-columns:repeat(4, 1fr); gap:10px; padding:12px clamp(30px, 8vw, 76px); background:var(--ink); }
+.foot::before, .foot::after { content:""; position:absolute; bottom:-14px; width:42px; height:42px; background:#62e03f; border:5px solid var(--ink); border-radius:50%; } .foot::before { left:-5px; } .foot::after { right:-5px; }
+.foot b { height:clamp(38px, 9vw, 56px); border:4px solid var(--tile); border-radius:12px; background:var(--arrow) center/auto 62% no-repeat; }
+.stage { position:relative; height:570px; perspective:900px; perspective-origin:50% -10%; }
+.pad { position:absolute; left:50%; bottom:46px; width:min(500px, 82%); aspect-ratio:1; margin-left:calc(min(500px, 82%) / -2); padding:5%; background:var(--cream); border:6px solid var(--pink); outline:6px solid var(--ink); border-radius:34px; transform:rotateX(56deg); transform-origin:50% 60%; }
+.pad div { display:grid; grid-template-columns:1fr 1fr; gap:5%; height:100%; padding:5%; background:#37334f; border:5px solid var(--ink); border-radius:20px; }
+.pad i { width:auto; height:auto; border-radius:22px; background:var(--arrow) center/58% no-repeat, var(--tile); }
+.stage img { position:absolute; left:50%; bottom:214px; width:min(360px, 60%); margin-left:calc(min(360px, 60%) / -2); height:auto; }
+.stage .up { opacity:0; }
+@media (max-width:560px) {
+  main, .land { width:calc(100% - 16px); } main { padding-inline:30px; } main::before, main::after { width:11px; border-width:3px 3px 0; } main::before { left:6px; } main::after { right:6px; }
+  h2 { gap:13px; } h2::before { width:46px; height:46px; } .foot { padding-inline:30px; gap:7px; } .foot::before, .foot::after { width:32px; height:32px; bottom:-12px; }
+  .stage { height:min(84vw, 460px); } .pad { bottom:1vw; } .stage img { bottom:28vw; }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .stage:hover .still { opacity:0; } .stage:hover .up { animation:step 1s steps(1) infinite; } .stage:hover .up + .up { animation-delay:-.5s; }
+}
+@keyframes step { 0% { opacity:1; } 50% { opacity:0; } }
+nav { display:flex; gap:8px 26px; justify-content:center; align-items:center; flex-wrap:wrap; padding:20px 16px; background:var(--ink); color:var(--cream); }
+nav a { display:inline-block; padding:10px 4px; color:var(--rail); } nav a:hover { color:var(--cream); }
+@media print { .top, .land { display:none; } }
