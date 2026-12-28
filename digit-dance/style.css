@@ -1,6 +1,6 @@
 /* Digit Dance pages: you ride down the game's ramp and land on its pad. The font lies here too, so nobody else is asked for it. */
 @font-face { font-family:"Lilita One"; src:url("LilitaOne-Regular.ttf") format("truetype"); font-display:swap; }
-:root { color-scheme:light; --ink:#17123a; --cream:#fff6e3; --rail:#ffd84a; --pink:#f2388f; --blue:#1f9fe6; --green:#37ad3c; --orange:#f5891f; --ground:#b9b3d6; --line:#a59ec7; --link:#b3165f; }
+:root { color-scheme:light; --ink:#17123a; --cream:#fff6e3; --rail:#ffd84a; --pink:#f2388f; --blue:#1f9fe6; --green:#37ad3c; --orange:#f7a80f; --ground:#b9b3d6; --line:#a59ec7; --link:#b3165f; }
 * { box-sizing:border-box; min-width:0; }
 html { -webkit-text-size-adjust:100%; }
 img { max-width:100%; height:auto; }
@@ -23,10 +23,10 @@ li::before { content:""; position:absolute; left:0; top:.33em; width:14px; heigh
 a { color:var(--link); font-weight:700; text-decoration-thickness:2px; text-underline-offset:3px; overflow-wrap:anywhere; }
 a:hover { color:var(--ink); text-decoration-color:var(--pink); } :focus-visible { outline:4px solid var(--pink); outline-offset:3px; border-radius:4px; }
 
-/* the notes: each heading's tile is one of the pad's four panels */
-section, .t1 { --tile:var(--blue); --arrow:url("art/arrow-1.svg"); }
-section:nth-of-type(4n+2), .t2 { --tile:var(--green); --arrow:url("art/arrow-2.svg"); }
-section:nth-of-type(4n+3), .t3 { --tile:var(--pink); --arrow:url("art/arrow-3.svg"); }
+/* the notes: each heading's tile is one of the pad's four arrows: LEFT, DOWN, UP, RIGHT */
+section, .t1 { --tile:var(--pink); --arrow:url("art/arrow-1.svg"); }
+section:nth-of-type(4n+2), .t2 { --tile:var(--blue); --arrow:url("art/arrow-2.svg"); }
+section:nth-of-type(4n+3), .t3 { --tile:var(--green); --arrow:url("art/arrow-3.svg"); }
 section:nth-of-type(4n), .t4 { --tile:var(--orange); --arrow:url("art/arrow-4.svg"); }
 h2::before, .pad i { content:""; flex:none; width:52px; height:52px; border:4px solid var(--ink); border-radius:14px; box-shadow:0 6px 0 var(--ink); background:var(--tile); }
 h2::before { background:var(--arrow) center/36px no-repeat, var(--tile); }
@@ -46,8 +46,8 @@ h2::before { background:var(--arrow) center/36px no-repeat, var(--tile); }
 .foot b { height:clamp(38px, 9vw, 56px); border:4px solid var(--tile); border-radius:12px; background:var(--arrow) center/auto 62% no-repeat; }
 .stage { position:relative; height:570px; perspective:900px; perspective-origin:50% -10%; }
 .pad { position:absolute; left:50%; bottom:46px; width:min(500px, 82%); aspect-ratio:1; margin-left:calc(min(500px, 82%) / -2); padding:5%; background:var(--cream); border:6px solid var(--pink); outline:6px solid var(--ink); border-radius:34px; transform:rotateX(56deg); transform-origin:50% 60%; }
-.pad div { display:grid; grid-template-columns:1fr 1fr; gap:5%; height:100%; padding:5%; background:#37334f; border:5px solid var(--ink); border-radius:20px; }
-.pad i { width:auto; height:auto; border-radius:22px; background:var(--arrow) center/58% no-repeat, var(--tile); }
+.pad div { display:grid; grid-template-columns:repeat(3, 1fr); gap:3.4%; height:100%; padding:5%; background:#37334f; border:5px solid var(--ink); border-radius:20px; }
+.pad i { width:auto; height:auto; border-radius:20px; background:#c9c5d8; } .pad i[class] { background:var(--arrow) center/58% no-repeat, var(--tile); }
 .stage img { position:absolute; left:50%; bottom:214px; width:min(360px, 60%); margin-left:calc(min(360px, 60%) / -2); height:auto; }
 .stage .up { opacity:0; }
 @media (max-width:560px) {
