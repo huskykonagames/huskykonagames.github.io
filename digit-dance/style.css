@@ -34,6 +34,11 @@ h2::before { background:var(--arrow) center/36px no-repeat, var(--tile); }
 /* the game's own page */
 .lead { font-size:20px; line-height:1.5; }
 .badge { display:inline-block; margin:8px 0 0; padding:9px 18px 8px; font:400 21px/1.2 "Lilita One", "Arial Black", sans-serif; background:#ffc21f; border:4px solid var(--ink); border-radius:14px; box-shadow:0 5px 0 var(--ink); }
+.go { display:flex; flex-wrap:wrap; align-items:center; gap:14px 22px; margin:14px 0 0; }
+.go .badge { margin:0; }
+.buy { display:inline-block; padding:14px 24px 13px; font:400 25px/1.15 "Lilita One", "Arial Black", sans-serif; color:#fff; background:var(--link); border:4px solid var(--ink); border-radius:16px; box-shadow:0 6px 0 var(--ink); text-decoration:none; }
+.buy:hover { background:#8f0f4c; } .buy:active { transform:translateY(4px); box-shadow:0 2px 0 var(--ink); }
+.buy:focus-visible { outline:4px solid var(--blue); outline-offset:4px; }
 .wide, .shots img { display:block; width:100%; height:auto; border:4px solid var(--ink); border-radius:16px; }
 .shoes { display:grid; grid-template-columns:repeat(4, 1fr); gap:14px; } .shoes li { margin:0; padding:0 0 10px; text-align:center; font-weight:700; font-size:15px; line-height:1.2; border:4px solid var(--ink); border-radius:16px; background:#7fdcc0; overflow:hidden; } .shoes li::before { display:none; } .shoes img { display:block; width:112%; max-width:none; margin:-6% -6% -14%; height:auto; }
 .shoes li:nth-child(4n+2) { background:#ffcf3f; } .shoes li:nth-child(4n+3) { background:#ff9cc6; } .shoes li:nth-child(4n) { background:#6fd0f5; } .shoes li:nth-child(n+5):nth-child(odd) { background:#ffb273; } .shoes li:nth-child(n+5):nth-child(even) { background:#b8a4ee; }
